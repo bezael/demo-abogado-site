@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEMO Lawyer | Abogada Especialista</title>
+  <meta name="description"
+    content="Asesoría jurídica cercana, profesional y orientada a resultados en Derecho de Familia, Extranjería, Penal y Civil.">
+
+  <!-- Tailwind CSS (Framework de diseño) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración personalizada de Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              900: '#0f172a', // Azul muy oscuro (Navy)
+              800: '#1e3a8a', // Azul corporativo
+              700: '#334155', // Gris texto fuerte
+              gold: '#b49b67', // Toque elegante
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!--Chatbot-->
+
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+    createChat({
+      webhookUrl: 'https://primary-production-3a50.up.railway.app/webhook/3bace38a-fc0b-4781-9e96-33fef9b148f4/chat',
+      defaultLanguage: 'es',
+      initialMessages: [
+        'Mi nombre es DEMO Lawyer. ¿En qué puedo ayudarte hoy?'
+      ],
+      i18n: {
+        es: {
+          title: 'Hola! 👋',
+          subtitle: "Estamos aquí para ayudarte 24/7.",
+          footer: '',
+          getStarted: 'Nueva conversación',
+          inputPlaceholder: 'Escribe tu pregunta..',
+        },
+      },
+
+    });
+  </script>
+
+  <!-- Fuentes de Google (Merriweather/Playfair e Inter) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Iconos (FontAwesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* Ajustes finos */
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(to right, rgba(15, 23, 42, 0.95), rgba(30, 58, 138, 0.85)), url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-700 antialiased">
+
+  <!-- NAV BAR -->
+  <nav class="bg-white shadow-sm fixed w-full z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-20 items-center">
+        <!-- Logo -->
+        <div class="flex-shrink-0 flex items-center gap-2">
+          <i class="fa-solid fa-scale-balanced text-brand-800 text-2xl"></i>
+          <span class="font-serif font-bold text-xl text-brand-900 tracking-wide">DEMO LAWYER</span>
+        </div>
+        <!-- Menú Desktop -->
+        <div class="hidden md:flex space-x-8 items-center">
+          <a href="#inicio" class="text-gray-600 hover:text-brand-800 transition">Inicio</a>
+          <a href="#sobre-mi" class="text-gray-600 hover:text-brand-800 transition">Sobre mí</a>
+          <a href="#areas" class="text-gray-600 hover:text-brand-800 transition">Áreas</a>
+          <a href="#faq" class="text-gray-600 hover:text-brand-800 transition">Dudas</a>
+          <a href="#contacto"
+            class="bg-brand-900 text-white px-5 py-2.5 rounded hover:bg-brand-800 transition shadow-lg text-sm font-medium tracking-wide">
+            Agendar Cita
+          </a>
+        </div>
+        <!-- Botón Móvil (Solo visual para demo) -->
+        <div class="md:hidden">
+          <button class="text-gray-500 hover:text-brand-900 focus:outline-none">
+            <i class="fa-solid fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header id="inicio" class="hero-gradient h-screen min-h-[600px] flex items-center relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-3xl">
+        <p class="text-brand-gold font-bold tracking-widest text-sm uppercase mb-3">Abogada Especialista</p>
+        <h1 class="text-4xl md:text-6xl text-white font-bold leading-tight mb-6">
+          Tu tranquilidad legal, <br />
+          <span class="italic font-light">en buenas manos.</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-200 mb-8 font-light leading-relaxed max-w-2xl">
+          Asesoría jurídica cercana, profesional y orientada a resultados en Derecho de Familia, Extranjería, Penal y
+          Civil.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#contacto"
+            class="bg-white text-brand-900 px-8 py-3.5 rounded text-center font-bold hover:bg-gray-100 transition shadow-lg">
+            Agendar cita
+          </a>
+          <a href="https://wa.me/"
+            class="border border-white text-white px-8 py-3.5 rounded text-center font-medium hover:bg-white/10 transition flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-xl"></i> Contactar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <!-- Imagen Abogada -->
+        <div class="relative">
+          <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-gold/20 rounded-tl-3xl z-0"></div>
+          <img
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="Abogada DEMO Lawyer"
+            class="relative z-10 w-full h-[500px] object-cover rounded-lg shadow-xl grayscale hover:grayscale-0 transition duration-700">
+          <div class="absolute -bottom-4 -right-4 w-full h-full border-2 border-brand-900 rounded-lg z-0"></div>
+        </div>
+
+        <!-- Texto -->
+        <div>
+          <h2 class="text-3xl md:text-4xl text-brand-900 font-bold mb-6">Más que una abogada, <br>tu aliada legal.</h2>
+          <div class="space-y-4 text-gray-600 leading-relaxed">
+            <p class="text-lg font-medium text-brand-800">
+              "En DEMO Lawyer Abogada acompaño a cada cliente con profesionalidad, empatía y una defensa rigurosa."
+            </p>
+            <p>
+              Sé lo difícil que es atravesar un proceso legal, por eso cuido cada caso como si fuera propio. Mi
+              compromiso es ofrecerte un trato cercano y cálido, sin perder la firmeza necesaria cuando se trata de
+              defender tus derechos ante los tribunales o la administración.
+            </p>
+            <p>
+              Combino la experiencia técnica con la honestidad: no te prometo falsas esperanzas, sino trabajo duro y
+              estrategias claras para conseguir el mejor resultado posible.
+            </p>
+          </div>
+
+          <div class="mt-8 grid grid-cols-2 gap-4">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-check-circle text-brand-gold text-xl"></i>
+              <span class="text-sm font-semibold">Trato 100% Personalizado</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-check-circle text-brand-gold text-xl"></i>
+              <span class="text-sm font-semibold">Claridad y Transparencia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREAS DE PRÁCTICA -->
+  <section id="areas" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-brand-800 font-bold tracking-wider uppercase text-sm">Servicios Jurídicos</span>
+        <h2 class="text-3xl md:text-4xl text-brand-900 mt-2 font-bold">Áreas de Práctica</h2>
+        <div class="w-24 h-1 bg-brand-gold mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Bloque 1: FAMILIA -->
+        <div
+          class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition duration-300 border-t-4 border-brand-800">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-brand-800 text-xl">
+              <i class="fa-solid fa-people-roof"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-brand-900">Derecho de Familia</h3>
+          </div>
+          <p class="text-gray-600 mb-6 text-sm leading-relaxed text-justify">
+            Los asuntos de familia por su inherente problemática y trascendencia en la vida de nuestros clientes y sus
+            hijos, requieren de una especial implicación; en DEMO Lawyer Abogada los abordamos con el máximo respeto,
+            con la mayor calidez posible y siempre intentamos conseguir acuerdos beneficiosos a todas las partes,
+            especialmente a los menores, que son nuestra mayor prioridad. Sin embargo, si hemos de luchar por tus
+            intereses, lo haremos con vehemencia y determinación para obtener los mejores resultados.
+          </p>
+          <ul class="space-y-2 text-sm text-gray-700">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i>
+              Separaciones y Divorcios</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i> Guardas y
+              custodias</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i>
+              Ejecuciones de Sentencias</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i>
+              Ejecuciones de pensiones de alimentos</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i> Adopciones
+              o filiación</li>
+          </ul>
+        </div>
+
+        <!-- Bloque 2: EXTRANJERÍA -->
+        <div
+          class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition duration-300 border-t-4 border-brand-gold">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center text-brand-gold text-xl">
+              <i class="fa-solid fa-earth-americas"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-brand-900">Extranjería</h3>
+          </div>
+          <p class="text-gray-600 mb-6 text-sm leading-relaxed text-justify">
+            Emigrar a otro país no es tarea fácil y lo sabemos por experiencia propia. Por ello, te ayudamos en todos
+            los procedimientos de extranjería y nacionalidad: asesorándote, revisando tu documentación, presentando tus
+            solicitudes por vía telemática, y acompañándote en cualquier requerimiento hasta que obtengas tu resolución
+            favorable o concesión de permiso de estancia, residencia y/o residencia y trabajo. Si la administración
+            deniega algo, también realizamos el procedimiento contencioso-administrativo.
+          </p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-800 mt-1"></i> Estancia
+              por estudios</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-800 mt-1"></i> Arraigos
+              (social, laboral...)</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-800 mt-1"></i> Residencia
+              familiar comunitario</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-800 mt-1"></i>
+              Modificaciones</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-800 mt-1"></i>
+              Nacionalidad Española</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-800 mt-1"></i> Nómadas
+              digitales</li>
+          </ul>
+        </div>
+
+        <!-- Bloque 3: PENAL -->
+        <div
+          class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition duration-300 border-t-4 border-gray-800">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-800 text-xl">
+              <i class="fa-solid fa-gavel"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-brand-900">Derecho Penal</h3>
+          </div>
+          <p class="text-gray-600 mb-6 text-sm leading-relaxed text-justify">
+            Ejercemos el derecho penal en su totalidad, tanto desde la perspectiva de acusación como de defensa.
+            Defendemos los intereses de nuestros clientes con el mayor rigor y calidad en todos los procedimientos
+            legales.
+          </p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i>
+              Asistencias en comisaría</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i>
+              Alcoholemias / Sin licencia</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i> Estafas y
+              Fraudes</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i> Accidentes
+              de tráfico</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i> Violencia
+              de género</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i> Agresiones
+              sexuales</li>
+          </ul>
+        </div>
+
+        <!-- Bloque 4: CIVIL GENERAL -->
+        <div
+          class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition duration-300 border-t-4 border-brand-800">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-brand-800 text-xl">
+              <i class="fa-solid fa-file-contract"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-brand-900">Civil General</h3>
+          </div>
+          <p class="text-gray-600 mb-6 text-sm leading-relaxed text-justify">
+            Asesoramos y defendemos en procedimientos de tipo civil, incluyendo incluso asuntos complejos como
+            reclamaciones por negligencia médica. Si decides confiar en nosotros tu asunto, nos ocuparemos de todo lo
+            necesario para que obtengas la justicia que necesitas.
+          </p>
+          <ul class="space-y-2 text-sm text-gray-700">
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i>
+              Reclamación de cantidad</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i>
+              Elaboración y revisión de contratos</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i>
+              Ejecuciones civiles y Desahucios</li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-chevron-right text-brand-gold mt-1"></i> Demandas
+              por negligencias médicas</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl text-center font-bold text-brand-900 mb-12">Lo que dicen mis clientes</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Testimonio 1 -->
+        <div class="bg-gray-50 p-6 rounded-lg border border-gray-100">
+          <div class="text-brand-gold mb-3 text-sm">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+              class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="italic text-gray-600 mb-4">"Llegué al despacho muy angustiada por un tema de custodia. La abogada no
+            solo me explicó todo con claridad, sino que me dio la calma que necesitaba. El resultado fue mejor del
+            esperado."</p>
+          <p class="font-bold text-brand-900 text-sm">— Marta G. <span class="text-gray-400 font-normal">|
+              Familia</span></p>
+        </div>
+
+        <!-- Testimonio 2 -->
+        <div class="bg-gray-50 p-6 rounded-lg border border-gray-100">
+          <div class="text-brand-gold mb-3 text-sm">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+              class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="italic text-gray-600 mb-4">"Después de muchas vueltas, en DEMO Lawyer revisaron mi caso de arraigo y
+            en pocos meses tenía mi favorable. Son muy profesionales y saben exactamente qué presentar."</p>
+          <p class="font-bold text-brand-900 text-sm">— Carlos A. <span class="text-gray-400 font-normal">|
+              Extranjería</span></p>
+        </div>
+
+        <!-- Testimonio 3 -->
+        <div class="bg-gray-50 p-6 rounded-lg border border-gray-100">
+          <div class="text-brand-gold mb-3 text-sm">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+              class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="italic text-gray-600 mb-4">"Contraté sus servicios para un tema penal delicado. La preparación del
+            juicio fue impecable y la defensa muy sólida. Me sentí protegido en todo momento."</p>
+          <p class="font-bold text-brand-900 text-sm">— Javier R. <span class="text-gray-400 font-normal">| Penal</span>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20 bg-gray-50">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl text-center font-bold text-brand-900 mb-10">Preguntas Frecuentes</h2>
+      <div class="space-y-4">
+
+        <details class="group bg-white p-6 rounded-lg shadow-sm cursor-pointer">
+          <summary class="flex justify-between items-center font-medium text-brand-900 list-none">
+            <span>¿Cómo funciona la primera consulta?</span>
+            <span class="transition group-open:rotate-180">
+              <i class="fa-solid fa-chevron-down"></i>
+            </span>
+          </summary>
+          <p class="text-gray-600 mt-4 leading-relaxed">
+            La primera consulta sirve para analizar la viabilidad de tu caso. Te escuchamos, estudiamos la documentación
+            preliminar y te proponemos una hoja de ruta. El coste de esta consulta se descuenta si finalmente contratas
+            el procedimiento.
+          </p>
+        </details>
+
+        <details class="group bg-white p-6 rounded-lg shadow-sm cursor-pointer">
+          <summary class="flex justify-between items-center font-medium text-brand-900 list-none">
+            <span>¿Qué documentación necesito aportar?</span>
+            <span class="transition group-open:rotate-180">
+              <i class="fa-solid fa-chevron-down"></i>
+            </span>
+          </summary>
+          <p class="text-gray-600 mt-4 leading-relaxed">
+            Depende del tipo de caso. Al contactar con nosotros para agendar tu cita, te enviaremos un listado
+            personalizado para que traigas todo lo necesario y aprovechemos la reunión al máximo.
+          </p>
+        </details>
+
+        <details class="group bg-white p-6 rounded-lg shadow-sm cursor-pointer">
+          <summary class="flex justify-between items-center font-medium text-brand-900 list-none">
+            <span>¿En qué zonas trabajáis?</span>
+            <span class="transition group-open:rotate-180">
+              <i class="fa-solid fa-chevron-down"></i>
+            </span>
+          </summary>
+          <p class="text-gray-600 mt-4 leading-relaxed">
+            Nuestro despacho físico está ubicado en la ciudad, pero actuamos en tribunales de toda España. Especialmente
+            en Extranjería, trabajamos de forma telemática en todo el territorio nacional.
+          </p>
+        </details>
+
+        <details class="group bg-white p-6 rounded-lg shadow-sm cursor-pointer">
+          <summary class="flex justify-between items-center font-medium text-brand-900 list-none">
+            <span>¿Ofrecéis consulta online?</span>
+            <span class="transition group-open:rotate-180">
+              <i class="fa-solid fa-chevron-down"></i>
+            </span>
+          </summary>
+          <p class="text-gray-600 mt-4 leading-relaxed">
+            Sí. Entendemos que tu tiempo es valioso. Realizamos videoconsultas (Zoom, WhatsApp) con la misma validez y
+            profundidad que las presenciales.
+          </p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="contacto" class="py-24 bg-brand-900 text-white text-center">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6">¿Necesitas ayuda legal? <br>Estoy aquí para acompañarte.</h2>
+      <p class="text-xl text-gray-300 mb-10">No dejes que el problema crezca. Una defensa temprana es la mejor
+        estrategia.</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-6">
+        <button
+          class="bg-brand-gold text-brand-900 font-bold px-10 py-4 rounded hover:bg-white transition text-lg shadow-lg">
+          Agendar Cita Ahora
+        </button>
+        <button
+          class="border border-white px-10 py-4 rounded font-medium hover:bg-white hover:text-brand-900 transition text-lg flex items-center justify-center gap-2">
+          <i class="fa-regular fa-envelope"></i> Enviar Mensaje
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+
+        <!-- Brand -->
+        <div class="col-span-1 md:col-span-1">
+          <div class="flex items-center gap-2 mb-4 text-white">
+            <i class="fa-solid fa-scale-balanced text-xl"></i>
+            <span class="font-serif font-bold text-lg">DEMO LAWYER</span>
+          </div>
+          <p class="mb-4">Defensa jurídica rigurosa, honesta y cercana. Tu tranquilidad es nuestra prioridad.</p>
+          <div class="flex gap-4">
+            <a href="#" class="hover:text-white transition"><i class="fa-brands fa-linkedin text-xl"></i></a>
+            <a href="#" class="hover:text-white transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+          </div>
+        </div>
+
+        <!-- Contacto -->
+        <div>
+          <h4 class="text-white font-serif font-bold mb-4 text-base">Contacto</h4>
+          <ul class="space-y-2">
+            <li><i class="fa-solid fa-location-dot mr-2"></i> Calle Justicia 12, 1ºB</li>
+            <li><i class="fa-solid fa-phone mr-2"></i> +34 600 00 00 00</li>
+            <li><i class="fa-regular fa-envelope mr-2"></i> hola@demolawyer.com</li>
+          </ul>
+        </div>
+
+        <!-- Horario -->
+        <div>
+          <h4 class="text-white font-serif font-bold mb-4 text-base">Horario</h4>
+          <ul class="space-y-2">
+            <li>Lunes - Jueves: 09:00 - 18:00</li>
+            <li>Viernes: 09:00 - 14:00</li>
+            <li>Sábados y Domingos: Cerrado</li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="text-white font-serif font-bold mb-4 text-base">Legal</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:text-white transition">Aviso Legal</a></li>
+            <li><a href="#" class="hover:text-white transition">Política de Privacidad</a></li>
+            <li><a href="#" class="hover:text-white transition">Política de Cookies</a></li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="border-t border-gray-800 pt-8 text-center text-xs">
+        &copy; 2024 DEMO Lawyer Abogada. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
